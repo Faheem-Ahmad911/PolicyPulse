@@ -21,6 +21,27 @@ services:
       timeout: 5s
       retries: 5
 
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      USE_MOCK_LLM: ${USE_MOCK_LLM:-true}
+      MOCK_LLM_LATENCY_MS: ${MOCK_LLM_LATENCY_MS:-150}
+    ports:
+      - "${API_GATEWAY_PORT:-8000}:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    networks:
+      - policypulse_network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 networks:
   policypulse_network:
     driver: bridge
