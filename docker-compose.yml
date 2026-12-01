@@ -27,7 +27,13 @@ services:
       dockerfile: services/api-gateway/Dockerfile
     environment:
       QDRANT_URL: http://qdrant:6333
-      USE_MOCK_LLM: ${USE_MOCK_LLM:-true}
+      QDRANT_COLLECTION_NAME: ${QDRANT_COLLECTION_NAME:-ubl_insurance_policies}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-BAAI/bge-small-en-v1.5}
+      RETRIEVAL_SCORE_THRESHOLD: ${RETRIEVAL_SCORE_THRESHOLD:-0.30}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.1-70b-versatile}
+      USE_MOCK_LLM: ${USE_MOCK_LLM:-false}
       MOCK_LLM_LATENCY_MS: ${MOCK_LLM_LATENCY_MS:-150}
     ports:
       - "${API_GATEWAY_PORT:-8000}:8000"
@@ -42,10 +48,56 @@ services:
       timeout: 5s
       retries: 5
 
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - policypulse_network
+
+  loki:
+    image: grafana/loki:2.9.8
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "${LOKI_PORT:-3100}:3100"
+    networks:
+      - policypulse_network
+
+  promtail:
+    image: grafana/promtail:2.9.8
+    command: -config.file=/etc/promtail/config.yml
+    volumes:
+      - ./monitoring/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - loki
+    networks:
+      - policypulse_network
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_storage:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - policypulse_network
+
 networks:
   policypulse_network:
     driver: bridge
 
 volumes:
   qdrant_storage:
+    driver: local
+  grafana_storage:
     driver: local

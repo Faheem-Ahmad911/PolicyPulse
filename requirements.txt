@@ -1,0 +1,3 @@
+# Complete local development environment (install inside .venv).
+-r services/api-gateway/requirements.txt
+-r services/ingestion/requirements.txt
