@@ -28,6 +28,8 @@ logs/
 .coverage
 htmlcov/
 .locust/
+load_testing/results/*.csv
+load_testing/results/*.html
 
 # OS Specific
 .DS_Store

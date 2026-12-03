@@ -1,0 +1,36 @@
+groups:
+  - name: policypulse
+    rules:
+      - alert: HighQueryLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="api-gateway", path="/api/v1/query"}[5m]))) > 1.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: PolicyPulse query latency is high
+          description: The p95 query latency has exceeded 1.5 seconds for 2 minutes.
+
+      - alert: HighQueryErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{job="api-gateway", path="/api/v1/query", status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{job="api-gateway", path="/api/v1/query"}[5m]))
+          ) > 0.05
+          and
+          sum(rate(http_requests_total{job="api-gateway", path="/api/v1/query"}[5m])) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: PolicyPulse query error rate is high
+          description: More than 5% of queries have returned server errors for 2 minutes.
+
+      - alert: ApiGatewayUnavailable
+        expr: up{job="api-gateway"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: PolicyPulse API gateway is unavailable
+          description: Prometheus cannot scrape the API gateway.
