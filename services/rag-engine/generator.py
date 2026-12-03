@@ -30,7 +30,7 @@ class PolicyAnswerGenerator:
             f"If the excerpts do not directly support an answer, reply exactly: {ABSTENTION}"
         )
         body = {
-            "model": os.getenv("GROQ_MODEL", "llama-3.1-70b-versatile"),
+            "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
             "temperature": 0,
             "messages": [
                 {"role": "system", "content": system_prompt},
