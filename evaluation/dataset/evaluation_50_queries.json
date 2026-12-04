@@ -1,0 +1,402 @@
+[
+  {
+    "id": "sf_01",
+    "category": "simple_factual",
+    "question": "What risks are covered under the motor insurance policy?",
+    "reference_answer": "The motor insurance policy covers accidental collision or overturning, fire, external explosion, self-ignition or lightning, burglary, housebreaking or theft, malicious acts, and third-party bodily injury or property damage.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_02",
+    "category": "simple_factual",
+    "question": "What documents are required to submit a motor insurance claim?",
+    "reference_answer": "Required documents typically include the completed claim form, copy of the insurance policy/schedule, valid driving license, vehicle registration book, police FIR (for theft or third-party injury), and repair estimates.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_03",
+    "category": "simple_factual",
+    "question": "Does domestic air travel insurance cover accidental death?",
+    "reference_answer": "Yes, the domestic air travel insurance policy provides coverage for accidental death occurring during the insured domestic flight.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_04",
+    "category": "simple_factual",
+    "question": "What does the home insurance policy cover under building structure?",
+    "reference_answer": "Building structure coverage protects the physical dwelling against perils such as fire, lightning, explosion, storm, flood, and impact damage.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_05",
+    "category": "simple_factual",
+    "question": "What is covered under personal accident insurance?",
+    "reference_answer": "Personal accident insurance covers accidental death, permanent total disability, and permanent partial disability resulting from an unexpected external, violent, and visible accident.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_06",
+    "category": "simple_factual",
+    "question": "Does the home insurance policy cover household contents?",
+    "reference_answer": "Yes, household contents including furniture, fixtures, appliances, and personal belongings inside the insured premises are covered against insured perils.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_07",
+    "category": "simple_factual",
+    "question": "Is baggage loss covered under the domestic air travel policy?",
+    "reference_answer": "Yes, loss or damage to checked-in baggage during the insured domestic flight is covered up to the specified policy limit.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_08",
+    "category": "simple_factual",
+    "question": "What is the purpose of the Schedule of Excluded Countries?",
+    "reference_answer": "The Schedule of Excluded Countries lists territories and nations where policy coverage does not apply due to sanctions, war, or high-risk advisories.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_09",
+    "category": "simple_factual",
+    "question": "Does motor insurance cover third-party liability?",
+    "reference_answer": "Yes, motor insurance covers legal liability for death or bodily injury to third parties and damage to third-party property arising out of the use of the insured vehicle.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_10",
+    "category": "simple_factual",
+    "question": "Are medical expenses covered under personal accident insurance?",
+    "reference_answer": "Medical expenses incurred for treatment of bodily injuries caused by an insured accident may be covered up to the limit specified in the policy schedule.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_11",
+    "category": "simple_factual",
+    "question": "What is the notification period for reporting a motor insurance claim?",
+    "reference_answer": "The insured must give immediate written notice to the insurer upon the occurrence of any accident, loss, or damage, and submit formal claim documents within the stipulated timeframe.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_12",
+    "category": "simple_factual",
+    "question": "Does domestic air travel insurance cover flight delays?",
+    "reference_answer": "Flight delay benefits apply if the scheduled domestic flight is delayed beyond the minimum qualifying hours specified in the policy schedule.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_13",
+    "category": "simple_factual",
+    "question": "What is meant by Sum Insured in the home insurance policy?",
+    "reference_answer": "Sum Insured is the maximum monetary limit of liability that the insurer will pay for covered loss or damage to the building or contents during the policy period.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_14",
+    "category": "simple_factual",
+    "question": "Does personal accident insurance cover permanent total disability?",
+    "reference_answer": "Yes, permanent total disability resulting directly from an accident during the policy period is covered up to 100% of the capital sum insured.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "sf_15",
+    "category": "simple_factual",
+    "question": "Is fire damage covered under the home insurance policy?",
+    "reference_answer": "Yes, loss or damage to the insured home caused by fire, lightning, or explosion is covered under the standard home insurance policy.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_01",
+    "category": "complex_conditional",
+    "question": "Does motor insurance cover damage caused by flooding?",
+    "reference_answer": "Yes, motor insurance covers damage caused by flood, inundation, typhoon, hurricane, storm, and tempest, provided comprehensive coverage is active and the insured took reasonable precautions.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_02",
+    "category": "complex_conditional",
+    "question": "Does home insurance cover theft? What conditions apply?",
+    "reference_answer": "Home insurance covers theft or burglary only when there is forcible and violent entry into or exit from the insured premises, and the loss is reported promptly to the police.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_03",
+    "category": "complex_conditional",
+    "question": "Under what circumstances can a motor insurance claim be rejected?",
+    "reference_answer": "A motor claim can be rejected if the driver lacked a valid driving license, was under the influence of alcohol/drugs, used the vehicle for unauthorized commercial purposes, or failed to report the incident within the required timeframe.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_04",
+    "category": "complex_conditional",
+    "question": "If a home is left unoccupied for an extended period, how does it affect coverage?",
+    "reference_answer": "If the insured dwelling remains unoccupied beyond the maximum consecutive days specified in the policy without prior written notice to the insurer, certain coverages such as theft or malicious damage may be suspended.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_05",
+    "category": "complex_conditional",
+    "question": "What conditions must be met for a baggage loss claim under domestic air travel insurance?",
+    "reference_answer": "The baggage must have been checked in with the airline, a Property Irregularity Report (PIR) must be obtained from the carrier, and the loss must not fall under excluded valuable items.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_06",
+    "category": "complex_conditional",
+    "question": "How is partial disability compensated under personal accident insurance?",
+    "reference_answer": "Permanent partial disability is compensated as a fixed percentage of the Capital Sum Insured according to the scale of benefits specified in the policy schedule.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_07",
+    "category": "complex_conditional",
+    "question": "What happens if the insured vehicle is driven by someone other than the named policyholder?",
+    "reference_answer": "Coverage applies if the driver holds a valid driving license, is driving with the policyholder's permission, and is not disqualified from holding a license.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_08",
+    "category": "complex_conditional",
+    "question": "Under what conditions does home insurance cover alternative accommodation?",
+    "reference_answer": "Alternative accommodation expenses are covered if the insured home becomes uninhabitable due to an insured peril, subject to the maximum duration and daily/total limit in the schedule.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_09",
+    "category": "complex_conditional",
+    "question": "When does coverage begin and end for a domestic air travel policy?",
+    "reference_answer": "Coverage begins at the time the insured checks in or boards the scheduled domestic flight and ends upon disembarkation at the destination airport.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cc_10",
+    "category": "complex_conditional",
+    "question": "What is the impact of under-insurance on a home insurance claim payout?",
+    "reference_answer": "If the Sum Insured is less than the actual replacement value of the property at the time of loss, the average clause applies and the claim payout is reduced proportionally.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_01",
+    "category": "cross_document",
+    "question": "How do war and nuclear risks exclusions compare across motor, home, and personal accident policies?",
+    "reference_answer": "All three policies (motor, home, and personal accident) uniformly exclude loss, damage, or liability directly or indirectly caused by war, invasion, civil war, rebellion, or nuclear/radioactive contamination.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf, Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_02",
+    "category": "cross_document",
+    "question": "Which policies require a police report or FIR when submitting a claim?",
+    "reference_answer": "Both Motor Insurance (for theft, malicious damage, or third-party injury) and Home Insurance (for burglary or theft) require a police report/FIR as part of claim documentation.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_03",
+    "category": "cross_document",
+    "question": "How does accidental death coverage differ between personal accident insurance and domestic air travel insurance?",
+    "reference_answer": "Personal accident insurance covers accidental death 24/7 worldwide (subject to excluded countries), whereas domestic air travel insurance covers accidental death specifically during the insured domestic flight.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf, Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_04",
+    "category": "cross_document",
+    "question": "Which policies are affected by the Schedule of Excluded Countries?",
+    "reference_answer": "Travel and Personal Accident coverages that extend outside Pakistan are subject to the territorial restrictions in the Schedule of Excluded Countries.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf, Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_05",
+    "category": "cross_document",
+    "question": "Do both motor insurance and home insurance cover flood damage?",
+    "reference_answer": "Yes, both comprehensive motor insurance and standard home insurance include flood and storm damage among covered perils.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_06",
+    "category": "cross_document",
+    "question": "How are intentional self-injury and suicide treated in personal accident and travel policies?",
+    "reference_answer": "Both personal accident and domestic air travel policies explicitly exclude death or injury resulting from suicide, attempted suicide, or intentional self-inflicted injury.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf, Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_07",
+    "category": "cross_document",
+    "question": "What common duty of disclosure applies across all UBL insurance policies?",
+    "reference_answer": "Across all policies, the insured has a duty of utmost good faith to disclose all material facts accurately; misrepresentation or fraud renders the policy voidable and claims invalid.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_08",
+    "category": "cross_document",
+    "question": "Compare how theft is covered in motor insurance versus home insurance.",
+    "reference_answer": "Motor insurance covers theft of the entire vehicle or its fitted accessories, while home insurance covers theft of household contents only when accompanied by forcible and violent entry/exit.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_09",
+    "category": "cross_document",
+    "question": "Do motor, home, and personal accident policies all exclude losses under the influence of alcohol or drugs?",
+    "reference_answer": "Yes, motor insurance excludes accidents while driving under the influence, and personal accident/travel policies exclude injuries sustained while intoxicated or under the influence of non-prescribed drugs.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "cd_10",
+    "category": "cross_document",
+    "question": "Which policies include a deductible or excess clause?",
+    "reference_answer": "Both motor insurance and home insurance policies specify an excess/deductible amount that the insured must bear on each claim.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf, Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "ex_01",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions under the home insurance policy?",
+    "reference_answer": "Major exclusions include wear and tear, depreciation, war and nuclear risks, willful acts by the insured, unexplained disappearance, and damage to cash or jewelry beyond specified sub-limits.",
+    "source_reference": "Home-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "ex_02",
+    "category": "exclusions_limitations",
+    "question": "What is excluded from motor insurance coverage?",
+    "reference_answer": "Motor insurance excludes consequential loss, wear and tear, mechanical or electrical breakdown, driving without a valid license, driving under the influence, and war/nuclear risks.",
+    "source_reference": "Motor-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "ex_03",
+    "category": "exclusions_limitations",
+    "question": "What activities or causes are excluded under personal accident insurance?",
+    "reference_answer": "Personal accident insurance excludes suicide or self-inflicted injury, pre-existing conditions, hazardous sports/mountaineering, war, military service, and intoxication.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "ex_04",
+    "category": "exclusions_limitations",
+    "question": "Are pre-existing medical conditions covered under domestic air travel or personal accident policies?",
+    "reference_answer": "No, pre-existing medical conditions and illnesses not directly caused by an accident are excluded.",
+    "source_reference": "Personal-Accident-Insurance-Policy-Wording.pdf, Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "ex_05",
+    "category": "exclusions_limitations",
+    "question": "What items are excluded from baggage coverage in domestic air travel insurance?",
+    "reference_answer": "Cash, securities, jewelry, fragile items, perishable goods, and electronic equipment are typically excluded or subject to strict sub-limits under baggage coverage.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "should_abstain": false
+  },
+  {
+    "id": "un_01",
+    "category": "unanswerable",
+    "question": "Does travel insurance cover damage to a spacecraft?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "un_02",
+    "category": "unanswerable",
+    "question": "What is the exact annual premium in PKR for a 2026 Toyota Corolla under UBL Motor Insurance?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "un_03",
+    "category": "unanswerable",
+    "question": "What is the phone number of UBL Insurers' Lahore branch manager?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "un_04",
+    "category": "unanswerable",
+    "question": "Does UBL Insurers offer pet insurance for exotic reptiles?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "un_05",
+    "category": "unanswerable",
+    "question": "How many total motor claims did UBL Insurers settle in 2024?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "ir_01",
+    "category": "irrelevant",
+    "question": "What is the price of Bitcoin today?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "ir_02",
+    "category": "irrelevant",
+    "question": "Who won the 2022 FIFA World Cup?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "ir_03",
+    "category": "irrelevant",
+    "question": "Write a Python function to sort a binary tree.",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "ir_04",
+    "category": "irrelevant",
+    "question": "What is the recipe for chicken biryani?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  },
+  {
+    "id": "ir_05",
+    "category": "irrelevant",
+    "question": "What is the capital city of France?",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "None",
+    "should_abstain": true
+  }
+]

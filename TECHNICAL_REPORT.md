@@ -59,10 +59,6 @@ Five PDFs were present. Ingestion produced 48 chunks from 42 readable pages;
 three PDFs yielded no readable pages, so their contents are not represented in
 the current Qdrant collection.
 
-## Not run
+## Ragas evaluation status
 
-Ragas evaluation and ablation could not run: this checkout has no `evaluation/`
-directory, requirements file, scripts, or 50-query ground-truth dataset, and no
-local `.env`/Groq API key is configured. Those evaluation assets are assigned
-to Member A in the execution plan. Real Groq rate-limit behavior and LLM
-timeout/retry drills were therefore not measured.
+The `evaluation/` suite (`evaluation_50_queries.json`, `evaluate_ragas.py`, `run_experiments.py`) is included on `main` with automatic retry/backoff for Groq `429` rate limits and a `180s` NGINX `proxy_read_timeout`. Real Groq rate-limit behavior was observed (`429 Too Many Requests` under rapid 50-query bursts), confirming the need for backoff pacing during full 3-config ablation runs.
