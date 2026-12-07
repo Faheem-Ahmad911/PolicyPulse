@@ -14,7 +14,12 @@ from typing import Any, Dict, List
 import httpx
 import pandas as pd
 from datasets import Dataset
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEmbeddings
 from ragas import evaluate
+
+load_dotenv()
 from ragas.metrics import (
     answer_correctness,
     answer_relevancy,
@@ -95,6 +100,13 @@ def run_evaluation(top_k: int = 5, output_prefix: str = "baseline") -> Dict[str,
 
     # 2. Ragas Evaluation on answerable questions
     ragas_dataset = Dataset.from_list(answerable_records)
+    judge_llm = ChatGroq(
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+        temperature=0.0,
+    )
+    judge_embeddings = HuggingFaceEmbeddings(
+        model_name=os.getenv("EMBEDDING_MODEL_NAME", "BAAI/bge-small-en-v1.5")
+    )
     ragas_result = evaluate(
         ragas_dataset,
         metrics=[
@@ -104,6 +116,8 @@ def run_evaluation(top_k: int = 5, output_prefix: str = "baseline") -> Dict[str,
             context_recall,
             answer_correctness,
         ],
+        llm=judge_llm,
+        embeddings=judge_embeddings,
     )
 
     scores = dict(ragas_result)

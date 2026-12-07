@@ -2,10 +2,16 @@
 PDF Parser & Preprocessing Module for UBL Insurance Policies.
 Extracts clean text with page numbers, document IDs, and section headings.
 """
+import logging
 import os
 import re
 from typing import List, Dict, Any
 import fitz  # PyMuPDF
+
+from services.ingestion.ocr import ocr_page
+
+logger = logging.getLogger("policypulse.ingestion.parser")
+MIN_TEXT_CHARS = 30
 
 
 class PolicyDocumentParser:
@@ -57,9 +63,19 @@ class PolicyDocumentParser:
         for page_idx in range(len(doc)):
             page = doc[page_idx]
             raw_text = page.get_text("text")
+            used_ocr = False
+            if len(raw_text.strip()) < MIN_TEXT_CHARS:
+                # Scanned page with no text layer: fall back to API OCR
+                try:
+                    raw_text = ocr_page(page, doc_id, page_idx + 1)
+                    used_ocr = True
+                except Exception as exc:
+                    logger.error("OCR failed for %s page %d: %s", filename, page_idx + 1, exc)
+                    print(f"[!] OCR failed for '{filename}' page {page_idx + 1}: {exc}")
+                    continue
             cleaned = self.clean_text(raw_text)
 
-            if not cleaned or len(cleaned) < 30:
+            if not cleaned or len(cleaned) < MIN_TEXT_CHARS:
                 continue
 
             detected_sec = self.detect_section(cleaned)
@@ -72,6 +88,7 @@ class PolicyDocumentParser:
                 "file_name": filename,
                 "page": page_idx + 1,
                 "section": current_section,
+                "ocr": used_ocr,
                 "text": cleaned
             })
 
@@ -86,9 +103,16 @@ class PolicyDocumentParser:
 
         for f in files:
             full_path = os.path.join(self.raw_policies_dir, f)
-            parsed_pages = self.parse_pdf(full_path)
+            try:
+                parsed_pages = self.parse_pdf(full_path)
+            except Exception as exc:
+                # Invalid/corrupt document: log and continue with the rest
+                logger.error("Failed to parse %s: %s", f, exc)
+                print(f"[!] Skipping '{f}': failed to parse ({type(exc).__name__}: {exc})")
+                continue
             all_pages.extend(parsed_pages)
-            print(f"[✓] Parsed '{f}' -> {len(parsed_pages)} readable pages.")
+            ocr_count = sum(1 for p in parsed_pages if p.get("ocr"))
+            print(f"[✓] Parsed '{f}' -> {len(parsed_pages)} readable pages ({ocr_count} via OCR).")
 
         return all_pages
 
