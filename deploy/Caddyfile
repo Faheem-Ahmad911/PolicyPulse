@@ -1,0 +1,16 @@
+# Public entry point for production. Caddy obtains and renews HTTPS
+# certificates automatically (Let's Encrypt) for both hostnames.
+# The domain is set by PUBLIC_DOMAIN in .env (e.g. policypulse-ai.duckdns.org).
+
+{$PUBLIC_DOMAIN} {
+	encode gzip
+	reverse_proxy nginx:80 {
+		# Pass streamed responses (SSE answers) through without buffering
+		flush_interval -1
+	}
+}
+
+grafana.{$PUBLIC_DOMAIN} {
+	encode gzip
+	reverse_proxy grafana:3000
+}
