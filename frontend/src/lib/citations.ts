@@ -1,7 +1,7 @@
 // Citation markers in answers: [1], [1, 2], [Source 3], [Source 1; Source 2],
-// and the parenthesised form the model sometimes uses: (Source 1), (Source 1, Source 2)
-const SQUARE = String.raw`\[((?:source\s*)?\d+(?:\s*[,;]\s*(?:source\s*)?\d+)*)\](?!\()`
-const PAREN = String.raw`\((source\s*\d+(?:\s*[,;]\s*(?:source\s*)?\d+)*)\)`
+// [Sources 1, 2], and the parenthesised form the model sometimes uses: (Source 1), (Sources 1, 2)
+const SQUARE = String.raw`\[((?:sources?\s*)?\d+(?:\s*[,;]\s*(?:sources?\s*)?\d+)*)\](?!\()`
+const PAREN = String.raw`\((sources?\s*\d+(?:\s*[,;]\s*(?:sources?\s*)?\d+)*)\)`
 const CITE_RE = new RegExp(`${SQUARE}|${PAREN}`, 'gi')
 
 const numbersIn = (inner: string) => inner.match(/\d+/g) ?? []
