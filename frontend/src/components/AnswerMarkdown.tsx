@@ -1,11 +1,13 @@
 // Renders an answer as Markdown (GFM tables, lists, bold) and turns citation markers
-// such as [1], [1, 2], [Source 3] or [Source 1; Source 2] into clickable badges.
+// such as [1], [1, 2], [Source 3] or (Source 1) into clickable badges.
+// Literal <br> tags (used by the model inside table cells) become line breaks.
 import { memo } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Citation } from '../api/types'
 import { linkCitations } from '../lib/citations'
 import { policyLabel } from '../lib/policies'
+import rehypeLineBreaks from '../lib/rehypeLineBreaks'
 
 interface Props {
   text: string
@@ -49,7 +51,7 @@ function AnswerMarkdownImpl({ text, citations, onCite }: Props) {
 
   return (
     <div className="md">
-      <Markdown remarkPlugins={[remarkGfm]} components={components}>
+      <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeLineBreaks]} components={components}>
         {linkCitations(text)}
       </Markdown>
     </div>
