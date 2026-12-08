@@ -1,0 +1,7 @@
+node_modules
+dist
+# Local env files (e.g. VITE_USE_MOCK=true) must never reach the production build
+.env
+.env.*
+!.env.example
+*.log

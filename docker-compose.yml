@@ -46,8 +46,12 @@ services:
       timeout: 5s
       retries: 5
 
+  # Web entry point: serves the React UI and load-balances /api across api-gateway replicas
   nginx:
-    image: nginx:1.27.3-alpine
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: policypulse-web:latest
     ports:
       - "${API_GATEWAY_PORT:-8000}:80"
     volumes:
