@@ -11,6 +11,7 @@ from services.api_gateway.mock_generator import generate_mock_answer
 from services.api_gateway.middleware import STAGE_DURATION
 from services.rag_engine.generator import ABSTENTION, PolicyAnswerGenerator
 from services.rag_engine.retriever import PolicyRetriever
+from services.rag_engine.smalltalk import smalltalk_reply
 
 router = APIRouter(prefix="/api/v1", tags=["query"])
 
@@ -32,6 +33,19 @@ async def query(payload: QueryRequest, request: Request):
             citations=[],
             abstained=False,
             stage_latencies={"embedding_ms": 0.0, "retrieval_ms": 0.0, "llm_ms": round(llm_ms, 2),
+                             "total_ms": round((time.perf_counter() - started) * 1000, 2)},
+            timestamp=datetime.now(timezone.utc).isoformat(),
+        )
+
+    reply = smalltalk_reply(payload.query)
+    if reply is not None:
+        return QueryResponse(
+            request_id=request.state.request_id,
+            query=payload.query,
+            answer=reply,
+            citations=[],
+            abstained=False,
+            stage_latencies={"embedding_ms": 0.0, "retrieval_ms": 0.0, "llm_ms": 0.0,
                              "total_ms": round((time.perf_counter() - started) * 1000, 2)},
             timestamp=datetime.now(timezone.utc).isoformat(),
         )
