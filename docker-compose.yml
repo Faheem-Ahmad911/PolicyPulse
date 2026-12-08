@@ -31,6 +31,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-openai/gpt-oss-120b}
       USE_MOCK_LLM: ${USE_MOCK_LLM:-false}
       MOCK_LLM_LATENCY_MS: ${MOCK_LLM_LATENCY_MS:-150}
     expose:
