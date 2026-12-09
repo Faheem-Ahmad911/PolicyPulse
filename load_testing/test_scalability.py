@@ -126,9 +126,11 @@ def run_matrix(replicas: list[int], user_counts: list[int], run_time: str, spawn
                 rows = csv.DictReader(file)
                 total_failures = sum(int(row["Failure Count"]) for row in rows)
             if total_failures:
-                raise RuntimeError(
-                    f"{total_failures} Locust requests failed for "
-                    f"{replica_count} replicas and {users} users; see {stats_file}"
+                # Failures under load are a result to report, not a reason to stop the matrix
+                print(
+                    f"[!] {total_failures} Locust requests failed for "
+                    f"{replica_count} replicas and {users} users; see {stats_file}",
+                    flush=True,
                 )
 
 
