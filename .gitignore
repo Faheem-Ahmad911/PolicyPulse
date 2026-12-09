@@ -28,7 +28,8 @@ logs/
 .coverage
 htmlcov/
 .locust/
-load_testing/results/*.csv
+# Load-test CSVs, summary and graphs are committed as evidence; the
+# per-run Locust HTML reports are large and can be regenerated.
 load_testing/results/*.html
 
 # OS Specific
