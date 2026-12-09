@@ -72,7 +72,10 @@ async def query(payload: QueryRequest, request: Request):
         answer = await PolicyAnswerGenerator().generate(payload.query, contexts)
         llm_ms = (time.perf_counter() - llm_started) * 1000
         STAGE_DURATION.labels("llm").observe(llm_ms / 1000)
-        citations = [] if answer == ABSTENTION else [
+        # The model sometimes follows the abstention sentence with advice
+        # ("...consult a financial source"); that is still an abstention.
+        abstained = answer.strip().startswith(ABSTENTION)
+        citations = [] if abstained else [
             {
                 "document_id": item["document_id"],
                 "policy_name": item["policy_name"],
@@ -88,7 +91,7 @@ async def query(payload: QueryRequest, request: Request):
             query=payload.query,
             answer=answer,
             citations=citations,
-            abstained=answer == ABSTENTION,
+            abstained=abstained,
             stage_latencies={"embedding_ms": embedding_ms, "retrieval_ms": round(retrieval_ms, 2),
                              "llm_ms": round(llm_ms, 2),
                              "total_ms": round((time.perf_counter() - started) * 1000, 2)},
