@@ -339,6 +339,14 @@ python evaluation/evaluate_ragas.py 5 baseline      # one run: top_k=5
 python evaluation/run_experiments.py                # A/B/C: re-indexes the collection per config
 ```
 
+**Latest results** (configuration B on the live system, 2026-12-09):
+answer relevancy 0.82, faithfulness 0.38, context precision 0.21, context
+recall 0.18, answer correctness 0.33; abstention accuracy 1.00 on irrelevant
+and 0.80 on unanswerable questions; average latency 6.0 s (P95 12.9 s); 0 API
+errors. See section 3.2 of the [technical report](TECHNICAL_REPORT.md) for
+how to read these numbers. In particular, the 500-character citation
+snippets understate the context metrics.
+
 Results go to `evaluation/results/`: `<config>_summary.json`,
 `<config>_ragas_details.csv`, `<config>_abstention_details.csv` and
 `ablation_comparison.csv`. The scripts retry with backoff on Groq `429`s.

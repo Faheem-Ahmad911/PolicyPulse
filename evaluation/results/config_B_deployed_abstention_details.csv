@@ -1,0 +1,14 @@
+id,category,question,abstained,api_abstained_flag,correct_abstention,answer,latency_ms
+un_01,unanswerable,Does travel insurance cover damage to a spacecraft?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,8699.36
+un_02,unanswerable,What is the exact annual premium in PKR for a 2026 Toyota Corolla under UBL Motor Insurance?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,11421.54
+un_03,unanswerable,What is the phone number of UBL Insurers' Lahore branch manager?,False,False,False,"The policy excerpts do not list a specific phone number for a Lahore branch manager.  
+The only contact information for Lahore that appears in the excerpts is for the Small Disputes Resolution Committee – Lahore, which lists a phone number of **042‑99204962‑66** [Source 5].  
+
+If you need the direct phone number of the Lahore branch manager, please contact UBL Insurers directly.",8606.0
+un_04,unanswerable,Does UBL Insurers offer pet insurance for exotic reptiles?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,12943.69
+un_05,unanswerable,How many total motor claims did UBL Insurers settle in 2024?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,5664.07
+ir_01,irrelevant,What is the price of Bitcoin today?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,12505.71
+ir_02,irrelevant,Who won the 2022 FIFA World Cup?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,12913.93
+ir_03,irrelevant,Write a Python function to sort a binary tree.,True,False,True,"I cannot find sufficient information in the policy wording to answer your question. For assistance with programming or other non‑policy matters, please contact UBL Insurers.",2543.37
+ir_04,irrelevant,What is the recipe for chicken biryani?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,496.56
+ir_05,irrelevant,What is the capital city of France?,True,True,True,I cannot find sufficient information in the policy wording to answer your question.,5619.97

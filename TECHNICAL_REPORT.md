@@ -189,15 +189,85 @@ All three rules pass `promtool check rules` and appear as loaded in Prometheus.
 | B (deployed) | 512 | 10% | 5 |
 | C | 1,024 | 20% | 10 |
 
-### 3.2 Results
+### 3.2 Results (configuration B, live system)
 
-> **Pending.** The final Ragas run for the three configurations has not been
-> committed yet. When it is, this section will contain the summary table from
-> `evaluation/results/ablation_comparison.csv` (all five Ragas metrics, both
-> abstention accuracies and average latency) and the per-question details
-> files.
+Run on 2026-12-09 against the production API
+(`https://policypulse-ai.duckdns.org`), with chunk size 512, 10% overlap and
+top-k 5. The generator was Groq `openai/gpt-oss-20b` and the Ragas judge was
+Gemini `gemini-3.5-flash-lite`. A different model family from the generator
+was chosen for the judge to avoid self-preference bias, and so that judging
+doesn't consume the production Groq quota. Files are in
+`evaluation/results/config_B_deployed_*`.
 
-### 3.3 Observations so far
+| Metric | Score | Questions scored |
+|---|---:|---:|
+| Faithfulness | 0.377 | 30 / 40 |
+| Answer relevancy | 0.825 | 31 / 40 |
+| Context precision | 0.207 | 31 / 40 |
+| Context recall | 0.182 | 33 / 40 |
+| Answer correctness | 0.329 | 29 / 40 |
+| Abstention accuracy: unanswerable | 0.80 (4 / 5) | — |
+| Abstention accuracy: irrelevant | 1.00 (5 / 5) | — |
+| False abstention on answerable questions | 7.5% (3 / 40) | — |
+| Latency: average / P50 / P95 (API `total_ms`) | 6.01 s / 6.51 s / 12.94 s | 50 / 50 |
+| API errors | 0 | 50 / 50 |
+
+By category (Ragas means over the scored questions):
+
+| Category | n | Faithfulness | Relevancy | Precision | Recall | Correctness |
+|---|---:|---:|---:|---:|---:|---:|
+| Simple factual | 15 | 0.47 | 0.75 | 0.27 | 0.27 | 0.32 |
+| Complex and conditional | 10 | 0.33 | 0.85 | 0.15 | 0.10 | 0.31 |
+| Cross-document | 10 | 0.26 | 0.95 | 0.14 | 0.13 | 0.37 |
+| Exclusions and limitations | 5 | not scored | — | — | — | — |
+
+**How to read these numbers:**
+
+- **Scoring coverage.** Thirteen of the 40 answerable questions got no Ragas
+  score for some or all metrics. These were the last ones processed: `sf_05`,
+  `sf_07`, `cc_02`, `cd_01`, `cd_02`, `cd_08`–`cd_10` and all of `ex_01`–`ex_05`.
+  The free-tier judge rate-limited the requests until Ragas gave up after 10
+  retries. The answers themselves were collected (0 API errors). Only the
+  judging is missing, and it can be repeated without querying the API again.
+- **Context precision and recall are understated by the measurement.** Each
+  chunk is up to 512 words (about a page), and the generator sees 1,500
+  characters of it. The API's citation `snippet`, which is what the
+  evaluation passes to Ragas as context, is cut at 500 characters. For
+  `sf_01` ("What risks are covered under the motor insurance policy?"),
+  retrieval returned the right document (Motor pages 1–3, scores 0.70–0.76),
+  but the cover clause lies after the 500-character cut-off. The judge
+  therefore scored recall as 0. Faithfulness is understated for the same
+  reason: the answer cites text the judge was never shown.
+- **There are also real retrieval failures.** For `cc_06` (partial-disability
+  compensation), the top Personal Accident chunks were the head-office
+  address block and general conditions, not the benefit scale. The answer
+  correctly said the excerpts did not contain it. OCR noise in the scanned
+  PDFs (e.g. `UBL. INSURERS bf wil FED Wi`) and page-sized chunks both
+  weaken retrieval for specific clauses.
+- **Abstention works.** All irrelevant questions were declined. One
+  unanswerable question (`un_03`, a branch manager's phone number) was
+  partly answered: the model said no such number was listed, then offered a
+  dispute-committee phone number from the excerpts. That is not a
+  hallucination, but it is not an abstention either. Three answerable
+  questions (`sf_08`, `sf_09`, `cc_08`) were wrongly declined.
+- **One abstention was counted only after the fix.** For `ir_03`, the
+  production API (deployed before the abstention fix) returned
+  `abstained: false` because the model added a sentence after the abstention
+  text. The evaluation applies the fixed rule, so `ir_03` counts as a correct
+  abstention. With the old rule, irrelevant-question accuracy would be 0.80.
+- **Latency** is about 6× the single-query figure in section 3.4, because 50
+  sequential questions triggered Groq rate-limit waits (`retry-after`, then
+  the fallback model). This is the quota bottleneck described in section 6.
+
+### 3.3 Configuration experiment (A / B / C)
+
+`evaluation/run_experiments.py` re-indexes Qdrant for each configuration, so
+it must run against a local stack, not production. It has not been run yet.
+Only configuration B (deployed) is measured above. Because of the judge rate
+limit, the 3 × 50-question experiment needs about 3 hours of judging on a free
+tier, or a paid judge key.
+
+### 3.4 Observations so far
 
 - Under bursts of 50 back-to-back questions, Groq's free tier returned
   `429 Too Many Requests`. The evaluation script therefore retries 429/5xx
@@ -354,7 +424,12 @@ Honest gaps against the assignment brief:
 - **Token consumption, estimated LLM cost and ingestion throughput are not
   exported as Prometheus metrics** yet. Token counts are available in Groq's
   response but not recorded.
-- **Ragas results are not yet committed** (section 3.2).
+- **Ragas scores cover 29–33 of 40 answerable questions** (judge rate
+  limits), and the A/B/C configuration experiment has not been run
+  (sections 3.2 and 3.3).
+- **Citation snippets are cut to 500 characters**, so Ragas judges retrieval
+  on less text than the generator sees. This understates context precision,
+  context recall and faithfulness (section 3.2).
 - **The load-test numbers come from short (30 s) runs on a shared
   development machine.** The raw CSVs from that run were not kept, so the
   table above is the only record. The scripts now commit CSVs and graphs
@@ -381,29 +456,33 @@ Honest gaps against the assignment brief:
 
 In priority order:
 
-1. **Record tokens and cost.** Read `usage` from the Groq response, then
+1. **Fix the evaluation measurement and retrieval quality.** Return the full
+   chunk text that the generator saw, not a 500-character snippet. Use
+   smaller chunks (256 words) so each citation covers one clause. Add a
+   reranker, then re-run all three configurations.
+2. **Record tokens and cost.** Read `usage` from the Groq response, then
    export `llm_tokens_total{type=prompt|completion,model}` and a cost counter
    based on the per-token price. Also export
    `ingestion_chunks_total` / `ingestion_duration_seconds` from the
    ingestion job (through the Pushgateway).
-2. **Run Qdrant as a 3-node cluster** with `shard_number=2` and
+3. **Run Qdrant as a 3-node cluster** with `shard_number=2` and
    `replication_factor=2`, and repeat the node-failure test.
-3. **Add a Redis cache** for query embeddings and answers, keyed by the
+4. **Add a Redis cache** for query embeddings and answers, keyed by the
    normalised question and the policy filter. Repeated demo and evaluation
    questions would then cost no LLM quota.
-4. **Split out the embedding service**, or use ONNX/int8 bge. That removes
+5. **Split out the embedding service**, or use ONNX/int8 bge. That removes
    PyTorch from the gateway image and cuts memory per replica from about
    384 MiB to well under 150 MiB.
-5. **Hybrid retrieval and reranking.** Combine BM25 sparse vectors with dense
+6. **Hybrid retrieval and reranking.** Combine BM25 sparse vectors with dense
    vectors and add a cross-encoder reranker over the top 20. Insurance
    wordings use exact terms ("housebreaking", "excess") that dense-only
    search can miss.
-6. **CI/CD with evaluation gating.** On each pull request, run a 10-question
+7. **CI/CD with evaluation gating.** On each pull request, run a 10-question
    Ragas subset and block the merge if faithfulness or abstention accuracy
    regresses. On merge, deploy automatically with `deploy.sh`.
-7. **Document versioning.** Store `doc_hash` and a version for each document,
+8. **Document versioning.** Store `doc_hash` and a version for each document,
    and delete the old version's points when a PDF changes.
-8. **Implement the SSE streaming endpoint** so users see the first tokens
+9. **Implement the SSE streaming endpoint** so users see the first tokens
    after about 200 ms instead of waiting for the full answer.
 
 ---
@@ -422,7 +501,8 @@ In priority order:
 | §6 Metrics: latency percentiles, stages, errors, CPU/memory, Qdrant | Done |
 | §6 Metrics: tokens, cost, ingestion throughput | Not done |
 | §6.1 Structured logs, Loki, 3 alerts | Done |
-| §7 50-question dataset, Ragas pipeline, 3-config experiment | Scripts and dataset done; results pending |
+| §7 50-question dataset, Ragas pipeline | Done: config B measured on production (section 3.2) |
+| §7.2 3-config experiment | Script done; not run yet (section 3.3) |
 | §8 Load test, 1/2/4 replicas × 5 workloads | Done (mock LLM); graphs produced by `plot_results.py` on the next run |
 | §9 Fault-tolerance scenarios | Done (section 5) |
 | §10 Repository, README, architecture diagram, report, live URL | Done |
